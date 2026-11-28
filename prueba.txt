@@ -1,0 +1,1 @@
+    Hoy es un dia excelente para programar en Python. Aprender poco a poco es bueno y divertido, aunque a veces sea dificil.
