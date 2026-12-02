@@ -2,6 +2,7 @@ from lector_archivo import elegir_archivo, leer_texto_archivo
 from estadisticas import analizar_estadisticas
 from nlp import analizar_nlp
 from sentimiento import analizar_sentimiento
+from reporte import mostrar_reporte
 
 
 def main():
@@ -12,12 +13,7 @@ def main():
     est = analizar_estadisticas(texto)
     nlp = analizar_nlp(texto)
     sen = analizar_sentimiento(texto)
-    print(f"Palabras: {est['palabras']} | Oraciones: {est['oraciones']}")
-    print(f"Caracteres (con/sin espacios): {est['char_con']} / {est['char_sin']}")
-    print(f"Promedios (palabra/oracion): {est['prom_palabra']} / {est['prom_oracion']}")
-    print(f"TTR: {nlp['ttr']} | Top 5: {nlp['top_5']}")
-    print(f"Sentimiento: {sen['sentimiento']} ({sen['puntaje']})")
+    mostrar_reporte(est, nlp, sen)
 
 
-if __name__ == "__main__":
-    main()
+main()
