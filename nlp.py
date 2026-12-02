@@ -1,16 +1,23 @@
 STOP_WORDS = {
     "el", "la", "los", "las", "un", "una", "unos", "unas",
     "de", "del", "al", "a", "en", "con", "por", "para", "sin",
-    "y", "o", "pero", "que", "es", "son", "se", "su", "sus"
+    "y", "o", "pero", "que", "es", "son", "se", "su", "sus",
+    "me", "te", "lo", "le", "les", "nos", "mi", "mis", "tu", "tus",
+    "yo", "no", "si", "ya", "muy", "mas", "como", "este", "esta",
+    "esto", "eso", "está", "estar", "hay", "ha", "fue", "ser", "porque"
 }
 
 
 def limpiar_y_tokenizar(texto):
     minusculas = texto.lower()
-    signos = ".,;:!?¿¡\"'()[]{}-_"
-    for signo in signos:
-        minusculas = minusculas.replace(signo, "")
-    return minusculas.split()
+    limpio = ""
+    # cualquier cosa que no sea letra o numero se cambia por espacio
+    for caracter in minusculas:
+        if caracter.isalnum():
+            limpio = limpio + caracter
+        else:
+            limpio = limpio + " "
+    return limpio.split()
 
 
 def analizar_nlp(texto):
